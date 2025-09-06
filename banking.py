@@ -28,8 +28,6 @@ class BankAccount:
             print(f'You are not an admin to freeze {target_account.account_name} account')
 
 
-
-
     def deposit(self, amount):
         if self.isfreeze:
             print(f"Dear {self.account_name} you can't deposit your Account is been frozen")
@@ -41,8 +39,6 @@ class BankAccount:
                 print(f'Email: Dear {self.account_name} Your account has been credited with {amount}. Your new balance is {self.balance}.')
 
 
-
-
     def withdraw(self, amount):
         if self.isfreeze:
             return f"Dear {self.account_name} you can't withdraw your Account is been frozen"
@@ -50,25 +46,23 @@ class BankAccount:
             if amount <= self.balance:
                 self.balance -= amount
                 if self.message == 'SMS':
-                    print(f'SMS: Dear {self.account_name} Your account has been debited with {amount}. Your new balance is {self.balance}.')
+                    print(f'SMS: Dear {self.account_name} Your account has been debitted with {amount}. Your new balance is {self.balance}.')
                 elif self.message == 'Email':
-                    print(f'Email: Dear {self.account_name} Your account has been debited with {amount}. Your new balance is {self.balance}.')
+                    print(f'Email: Dear {self.account_name} Your account has been debitted with {amount}. Your new balance is {self.balance}.')
                 return 'successful'
             else:
                 print('Insufficient balance')
 
 
-
-
-    def transfer(self, reciver, amount_to_send):
+    def transfer(self, receiver, amount_to_send):
         if self.isfreeze:
-            print(f"Dear {self.account_name} you can't make transfer your Account is been frozen")
+            print(f"Dear {self.account_name} you can't make transfer as your Account is frozen")
         else:
             if amount_to_send <= self.balance:
-                tx = self.withdraw(amount_to_send)
-                if tx == 'successful':
-                    reciver.deposit(amount_to_send)
-                    print(f'Transferred of {amount_to_send} to {reciver.account_name} successfully')
+                tf = self.withdraw(amount_to_send)
+                if tf == 'successful':
+                    receiver.deposit(amount_to_send)
+                    print(f'Transfer of {amount_to_send} to {receiver.account_name} was successful')
                 else:
                     return 'Transfer failed'
             else:
@@ -77,12 +71,12 @@ class BankAccount:
 
 
 
-acc = BankAccount('solex', 1000, True, True, 'SMS')
-solex = BankAccount('solo', 1900, True, False, 'Email')
-bankat = BankAccount('bankat', 2000, False, False, 'SMS')
-acc.freeze(solex)
-solex.deposit(1000)
-bankat.freeze(acc)
-print(bankat.balance)
-bankat.withdraw(5000)
-acc.transfer(bankat, 500)
+acc = BankAccount('Julius', 1000, True, True, 'SMS')
+Julius = BankAccount('Jerry', 1900, True, False, 'Email')
+peter = BankAccount('Peter', 2000, False, False, 'SMS')
+acc.freeze(Julius)
+Julius.deposit(1000)
+peter.freeze(acc)
+print(f'Your balance is:', peter.balance)
+peter.withdraw(5000)
+acc.transfer(peter, 500)
